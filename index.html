@@ -3,21 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MoonMed Health & Wellness | Doctor in Attridgeville | GP R500</title>
-  <meta name="description" content="MoonMed Health & Wellness in Attridgeville - Quality healthcare close to home. Dr. Setaise K & Dr. Kgwedi T.S. Adult R500, Children & Pensioners R400. Medical Aid & Cash Accepted.">
+  <title>MoonMed Health & Wellness | Doctor in Atteridgeville</title>
+  <meta name="description" content="MoonMed Health & Wellness in Atteridgeville - Your health, within reach. Dr. Setaise K & Dr. Kgwedi T.S. Medical Aid & Cash Accepted.">
   <meta name="theme-color" content="#487b61">
-  <meta property="og:title" content="MoonMed Health & Wellness - Attridgeville">
-  <meta property="og:description" content="Compassionate Care in Attridgeville. Book your appointment today.">
+  <meta property="og:title" content="MoonMed Health & Wellness - Your Health, Within Reach">
+  <meta property="og:description" content="Accessible, compassionate care in Atteridgeville. Book your appointment today.">
   <meta property="og:type" content="website">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <style>
     :root { --sage: #6B7F6E; --sage-green: #487b61; --ivory: #F8F4ED; }
-  .hero-bg {
-      background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('assets/Dr_Header.jpeg');
-      background-size: cover; background-position: center;
+  body {
+      background-image: linear-gradient(rgba(248,244,237,0.12), rgba(248,244,237,0.12)), url('assets/Dr_Header.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
     }
-    @media (min-width: 768px){.hero-bg { background-attachment: fixed; } }
+    .hero-bg { background: linear-gradient(rgba(0,0,0,0.48), rgba(0,0,0,0.48)); }
+    .care-options-section { background-color: rgba(248,244,237,0.88); }
+    #about { background-color: rgba(255,255,255,0.86); }
+    #services { background-color: rgba(248,244,237,0.88); }
+    #doctors { background-color: rgba(255,255,255,0.86); }
+    #hours { background-color: rgba(72,123,97,0.90); }
+    #contact { background-color: rgba(248,244,237,0.88); }
   .logo-img { height: 56px; width: auto; object-fit: contain; }
   .sage-btn { background-color: var(--sage); transition: all 0.3s ease; }
   .sage-btn:hover { background-color: var(--sage-green); transform: translateY(-2px); box-shadow: 0 10px 25px rgba(72,123,97,0.3); }
@@ -25,6 +33,12 @@
   .time-slot:hover { border-color: var(--sage); background: #f0f5f1; }
   .time-slot.active { background: var(--sage); color: white; border-color: var(--sage); }
   .time-slot.disabled { opacity:.35; pointer-events: none; background: #f3f4f6; }
+  .booking-modal { box-shadow: 0 24px 70px rgba(31, 44, 34, 0.28); }
+  .booking-field { width: 100%; padding: 12px 14px; border: 1.5px solid #e5e7eb; border-radius: 14px; background: #fff; transition: border-color .2s, box-shadow .2s, background .2s; }
+  .booking-field:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 3px rgba(107,127,110,.12); background: #fbfcfb; }
+  .visit-option { border: 1.5px solid #e5e7eb; border-radius: 16px; padding: 14px; text-align: left; background: white; transition: all .2s; }
+  .visit-option:hover { border-color: var(--sage); background: #f7faf8; }
+  .visit-option.active { border-color: var(--sage); background: #edf4ef; box-shadow: 0 0 0 3px rgba(107,127,110,.10); }
   </style>
 </head>
 <body class="font-sans bg-white antialiased">
@@ -46,7 +60,7 @@
           <a href="tel:+27120655607" class="text-[var(--sage)] font-semibold hover:text-[var(--sage-green)] flex items-center gap-2"><i class="fas fa-phone"></i> 012 065 5607</a>
           <div class="flex items-center gap-2 ml-2">
             <a href="https://facebook.com" target="_blank" class="w-8 h-8 rounded-full bg-[#1877F2]/10 text-[#1877F2] flex items-center justify-center hover:bg-[#1877F2] hover:text-white transition"><i class="fab fa-facebook-f text-sm"></i></a>
-            <a href="https://instagram.com" target="_blank" class="w-8 h-8 rounded-full bg-[#E4405F]/10 text-[#E4405F] flex items-center justify-center hover:bg-[#E4405F] hover:text-white transition"><i class="fab fa-instagram text-sm"></i></a>
+            <a href="https://www.instagram.com/moonmed.health.wellness?fqnt=NXRkNWI4amtwYXpt&utm_source=qr" target="_blank" class="w-8 h-8 rounded-full bg-[#E4405F]/10 text-[#E4405F] flex items-center justify-center hover:bg-[#E4405F] hover:text-white transition"><i class="fab fa-instagram text-sm"></i></a>
           </div>
           <button onclick="openAppointmentModal()" class="sage-btn text-white px-6 py-2.5 rounded-full flex items-center gap-2 font-medium"><i class="fas fa-calendar"></i> Book Appointment</button>
         </div>
@@ -62,13 +76,12 @@
           <a href="#contact" class="hover:text-[var(--sage)] py-3">Contact</a>
           <div class="flex gap-3 mt-4">
             <a href="https://facebook.com" target="_blank" class="w-10 h-10 rounded-full bg-[#1877F2] text-white flex items-center justify-center"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://instagram.com" target="_blank" class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-600 to-pink-500 text-white flex items-center justify-center"><i class="fab fa-instagram"></i></a>
-            <a href="https://tiktok.com" target="_blank" class="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center"><i class="fab fa-tiktok"></i></a>
-            <a href="https://wa.me/27649851938" target="_blank" class="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/moonmed.health.wellness?fqnt=NXRkNWI4amtwYXpt&utm_source=qr" target="_blank" class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-600 to-pink-500 text-white flex items-center justify-center"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@moonmedhw?_r=1&_t=ZS-9BlADSznN6k" target="_blank" class="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center"><i class="fab fa-tiktok"></i></a>
+            <a href="https://wa.me/27796811872" target="_blank" class="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center"><i class="fab fa-whatsapp"></i></a>
           </div>
           <div class="pt-4 mt-2 border-t text-sm space-y-1">
             <a href="tel:+27672500506" class="block text-[var(--sage)] font-bold">📞 067 250 0506</a>
-            <a href="tel:+27635881637" class="block text-[var(--sage)] font-bold">📞 063 588 1637</a>
           </div>
           <button onclick="openAppointmentModal()" class="mt-4 sage-btn text-white py-4 rounded-2xl font-semibold text-lg">📅 Book Appointment</button>
         </div>
@@ -79,22 +92,53 @@
   <!-- HERO -->
   <section class="hero-bg min-h-[90vh] flex items-center text-white">
     <div class="max-w-7xl mx-auto px-5 md:px-6 text-center py-20">
-      <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-4">Quality Healthcare<br><span class="text-[#D4E0D0]">Close to Home</span></h1>
-      <p class="text-lg md:text-2xl mb-8 max-w-2xl mx-auto opacity-90">Compassionate Care in Attridgeville</p>
+      <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[1.05] mb-6">Your Health,<br><span class="text-[#D4E0D0]">Within Reach</span></h1>
+      <p class="text-lg md:text-2xl mb-8 max-w-2xl mx-auto opacity-90">Compassionate Care in Atteridgeville</p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <button onclick="openAppointmentModal()" class="sage-btn text-white px-10 py-5 rounded-2xl text-lg font-semibold">Book Appointment</button>
         <a href="tel:+27672500506" class="border-2 border-white hover:bg-white hover:text-[var(--sage)] px-10 py-5 rounded-2xl text-lg font-semibold transition text-center">Call Us Now</a>
       </div>
       <div class="mt-8 inline-flex flex-wrap justify-center gap-3 text-sm">
-        <span class="bg-white/20 px-4 py-2 rounded-full backdrop-blur">Adult: R500</span>
-        <span class="bg-white/20 px-4 py-2 rounded-full backdrop-blur">Children & Pensioners: R400</span>
-        <span class="bg-white text-[var(--sage)] px-4 py-2 rounded-full font-bold">Medical Aid & Cash Accepted</span>
+        <button type="button" onclick="openAppointmentModal()" class="bg-white/20 px-4 py-2 rounded-full backdrop-blur hover:bg-white hover:text-[var(--sage)] transition"><i class="fas fa-calendar-days mr-2"></i>Appointments</button>
+        <a href="#hours" class="bg-white/20 px-4 py-2 rounded-full backdrop-blur hover:bg-white hover:text-[var(--sage)] transition"><i class="fas fa-person-walking mr-2"></i>Walk-ins</a>
+        <button type="button" onclick="openVirtualConsultation()" class="bg-white/20 px-4 py-2 rounded-full backdrop-blur hover:bg-white hover:text-[var(--sage)] transition"><i class="fas fa-video mr-2"></i>Virtual consultations</button>
       </div>
       <div class="mt-6 flex justify-center gap-3">
         <a href="https://facebook.com" target="_blank" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur flex items-center justify-center hover:bg-white hover:text-[var(--sage)] transition"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://instagram.com" target="_blank" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur flex items-center justify-center hover:bg-white hover:text-[var(--sage)] transition"><i class="fab fa-instagram"></i></a>
-        <a href="https://tiktok.com" target="_blank" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur flex items-center justify-center hover:bg-white hover:text-[var(--sage)] transition"><i class="fab fa-tiktok"></i></a>
-        <a href="https://wa.me/27649851938" target="_blank" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur flex items-center justify-center hover:bg-white hover:text-[var(--sage)] transition"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/moonmed.health.wellness?fqnt=NXRkNWI4amtwYXpt&utm_source=qr" target="_blank" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur flex items-center justify-center hover:bg-white hover:text-[var(--sage)] transition"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@moonmedhw?_r=1&_t=ZS-9BlADSznN6k" target="_blank" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur flex items-center justify-center hover:bg-white hover:text-[var(--sage)] transition"><i class="fab fa-tiktok"></i></a>
+        <a href="https://wa.me/27796811872" target="_blank" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur flex items-center justify-center hover:bg-white hover:text-[var(--sage)] transition"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARE OPTIONS -->
+  <section class="care-options-section py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="text-sm font-bold uppercase tracking-[0.2em] text-[var(--sage-green)] mb-3">Care that fits your needs</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[var(--sage)]">How would you like to see us?</h2>
+        <p class="text-gray-600 mt-3">Choose the option that works best for you and your family.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+        <article class="bg-white rounded-3xl p-7 shadow-sm border border-gray-100 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-[var(--sage)]/10 text-[var(--sage)] flex items-center justify-center text-xl mb-5"><i class="fas fa-calendar-check"></i></div>
+          <h3 class="text-xl font-bold text-[var(--sage)]">Appointments</h3>
+          <p class="text-gray-600 mt-2 mb-6 flex-1">Choose your service and preferred time. We’ll follow up on WhatsApp to confirm your request.</p>
+          <button type="button" onclick="openAppointmentModal()" class="sage-btn text-white px-5 py-3 rounded-xl font-semibold">Book an appointment</button>
+        </article>
+        <article class="bg-white rounded-3xl p-7 shadow-sm border border-gray-100 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-[var(--sage)]/10 text-[var(--sage)] flex items-center justify-center text-xl mb-5"><i class="fas fa-person-walking"></i></div>
+          <h3 class="text-xl font-bold text-[var(--sage)]">Walk-ins</h3>
+          <p class="text-gray-600 mt-2 mb-6 flex-1">Walk-ins are welcome during opening hours.</p>
+          <a href="#hours" class="border border-[var(--sage)] text-[var(--sage)] hover:bg-[var(--sage)] hover:text-white text-center px-5 py-3 rounded-xl font-semibold transition">View opening hours</a>
+        </article>
+        <article class="bg-white rounded-3xl p-7 shadow-sm border border-gray-100 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-[var(--sage)]/10 text-[var(--sage)] flex items-center justify-center text-xl mb-5"><i class="fas fa-video"></i></div>
+          <h3 class="text-xl font-bold text-[var(--sage)]">Virtual consultations</h3>
+          <p class="text-gray-600 mt-2 mb-6 flex-1">Select a virtual consultation when booking. We’ll contact you on WhatsApp to coordinate.</p>
+          <button type="button" onclick="openVirtualConsultation()" class="border border-[var(--sage)] text-[var(--sage)] hover:bg-[var(--sage)] hover:text-white px-5 py-3 rounded-xl font-semibold transition">Book a virtual visit</button>
+        </article>
       </div>
     </div>
   </section>
@@ -104,12 +148,12 @@
     <div class="max-w-7xl mx-auto px-5">
       <div class="max-w-3xl mx-auto text-center">
         <h2 class="text-4xl font-bold text-[var(--sage)] mb-6">About MoonMed Health & Wellness</h2>
-        <p class="text-lg text-gray-600 leading-relaxed">MoonMed Health & Wellness is a modern, patient-centered medical practice dedicated to providing high-quality healthcare services to the Attridgeville community and surrounding areas.</p>
+        <p class="text-lg text-gray-600 leading-relaxed">MoonMed Health & Wellness is a modern, patient-centered medical practice dedicated to providing high-quality healthcare services to the Atteridgeville community and surrounding areas.</p>
         <p class="text-lg text-gray-600 leading-relaxed mt-6">Led by experienced doctors <strong>Dr. Setaise K</strong> and <strong>Dr. Kgwedi T.S</strong>, we offer a wide range of general and specialized medical services in a warm, welcoming environment. Our focus is on compassionate care, preventive medicine, and building long-term relationships with our patients.</p>
       </div>
       <div class="mt-12 grid md:grid-cols-3 gap-8 text-center">
         <div class="bg-[var(--ivory)] p-8 rounded-3xl"><i class="fas fa-heart text-4xl text-[var(--sage)] mb-4"></i><h4 class="font-semibold text-[var(--sage)]">Compassionate Care</h4><p class="text-sm text-gray-600 mt-2">Treating every patient with dignity and respect</p></div>
-        <div class="bg-[var(--ivory)] p-8 rounded-3xl"><i class="fas fa-clock text-4xl text-[var(--sage)] mb-4"></i><h4 class="font-semibold text-[var(--sage)]">Convenient Access</h4><p class="text-sm text-gray-600 mt-2">Flexible hours and easy location in Attridgeville</p></div>
+        <div class="bg-[var(--ivory)] p-8 rounded-3xl"><i class="fas fa-clock text-4xl text-[var(--sage)] mb-4"></i><h4 class="font-semibold text-[var(--sage)]">Convenient Access</h4><p class="text-sm text-gray-600 mt-2">Flexible hours and easy location in Atteridgeville</p></div>
         <div class="bg-[var(--ivory)] p-8 rounded-3xl"><i class="fas fa-medal text-4xl text-[var(--sage)] mb-4"></i><h4 class="font-semibold text-[var(--sage)]">Professional Excellence</h4><p class="text-sm text-gray-600 mt-2">Qualified doctors with years of experience</p></div>
       </div>
     </div>
@@ -126,7 +170,11 @@
         <div><h3 class="font-semibold text-xl mb-6 text-[var(--sage)] border-b pb-3">Specialized Services</h3><ul class="space-y-3 text-gray-700">
           <li><i class="fas fa-check text-[var(--sage)] mr-3"></i>HIV Testing & Counselling</li><li><i class="fas fa-check text-[var(--sage)] mr-3"></i>HIV Prevention (PEP & PrEP)</li><li><i class="fas fa-check text-[var(--sage)] mr-3"></i>Safe Termination of Pregnancy</li><li><i class="fas fa-check text-[var(--sage)] mr-3"></i>Mental Health Support</li><li><i class="fas fa-check text-[var(--sage)] mr-3"></i>Minor Surgical Procedures & Wound Care</li><li><i class="fas fa-check text-[var(--sage)] mr-3"></i>Circumcision</li><li><i class="fas fa-check text-[var(--sage)] mr-3"></i>Medical Tests & Referrals</li><li><i class="fas fa-check text-[var(--sage)] mr-3"></i>Prescription & PDP</li></ul></div>
       </div>
-      <div class="mt-14 bg-white p-10 rounded-3xl text-center shadow max-w-3xl mx-auto"><p class="text-2xl font-semibold text-[var(--sage)]">Adult Consultation: <span class="text-[var(--sage-green)]">R500.00</span></p><p class="text-2xl font-semibold text-[var(--sage)] mt-4">Children & Pensioners: <span class="text-[var(--sage-green)]">R400.00</span></p><p class="text-sm text-gray-500 mt-4">Medical Aid & Cash Accepted</p></div>
+      <div class="mt-14 grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+        <div class="bg-white p-5 rounded-2xl text-center shadow-sm"><p class="text-sm text-gray-500 mb-1">Adult Consultation</p><p class="text-2xl font-bold text-[var(--sage)]">R500</p></div>
+        <div class="bg-white p-5 rounded-2xl text-center shadow-sm"><p class="text-sm text-gray-500 mb-1">Children & Pensioners</p><p class="text-2xl font-bold text-[var(--sage)]">R400</p></div>
+        <div class="bg-white p-5 rounded-2xl text-center shadow-sm flex flex-col justify-center"><i class="fas fa-shield-halved text-xl text-[var(--sage)] mb-2"></i><p class="text-sm font-semibold text-[var(--sage)]">Medical Aid & Cash Accepted</p></div>
+      </div>
     </div>
   </section>
 
@@ -150,6 +198,7 @@
         <p class="flex justify-between"><span>Saturday:</span> <strong>08:00 - 14:00</strong></p>
         <p class="flex justify-between"><span>Sunday:</span> <strong>Closed</strong></p>
         <p class="flex justify-between"><span>Public Holidays:</span> <strong>09:00 - 14:00</strong></p>
+        <p class="mt-4 pt-4 border-t border-white/20 text-sm font-semibold"><i class="fas fa-person-walking mr-2"></i>Walk-ins welcome during opening hours</p>
       </div>
       <p class="text-center mt-10 text-xl font-semibold">Medical Aid & Cash Accepted</p>
     </div>
@@ -160,7 +209,7 @@
   <div class="max-w-7xl mx-auto px-5">
     <div class="text-center mb-10">
       <h2 class="text-4xl font-bold text-[var(--sage)] mb-3">Get In Touch</h2>
-      <p class="text-gray-600">Find us at 165 1st Street, Cnr 22nd Ave, Attridgeville</p>
+      <p class="text-gray-600">Location: 165 1st Street, Atteridgeville</p>
     </div>
     <div class="grid lg:grid-cols-5 gap-8 max-w-6xl mx-auto">
       <div class="lg:col-span-2 space-y-4">
@@ -168,32 +217,29 @@
           <div class="w-12 h-12 rounded-2xl bg-[var(--sage)]/10 flex items-center justify-center flex-shrink-0"><i class="fas fa-phone text-[var(--sage)]"></i></div>
           <div>
             <p class="font-bold text-[var(--sage)]">Call Us</p>
-            <a href="tel:+27672500506" class="block mt-2 font-bold text-gray-800">067 250 0506</a>
-            <a href="tel:+27635881637" class="block text-gray-700">063 588 1637</a>
-            <a href="tel:+27120655607" class="block text-sm text-gray-500 mt-1">012 065 5607 (Landline)</a>
+            <a href="tel:+27120655607" class="block text-gray-700">Reception: 012 065 5607</a>
           </div>
         </div>
         <div class="bg-white p-6 rounded-3xl shadow-sm border flex gap-4">
           <div class="w-12 h-12 rounded-2xl bg-[#25D366]/10 flex items-center justify-center flex-shrink-0"><i class="fab fa-whatsapp text-[#25D366] text-xl"></i></div>
           <div>
             <p class="font-bold text-[var(--sage)]">WhatsApp</p>
-            <a href="https://wa.me/27649851938" target="_blank" class="block mt-2 font-bold">064 985 1938</a>
-            <a href="https://wa.me/27796811872" target="_blank" class="block">079 681 1872</a>
-            <a href="https://wa.me/27649851938" target="_blank" class="mt-3 inline-flex bg-[#25D366] text-white px-5 py-2 rounded-full text-sm font-semibold"><i class="fab fa-whatsapp mr-2"></i> Chat Now</a>
+            <a href="https://wa.me/27796811872" target="_blank" class="block mt-2 font-bold">079 681 1872</a>
+            <a href="https://wa.me/27796811872" target="_blank" class="mt-3 inline-flex bg-[#25D366] text-white px-5 py-2 rounded-full text-sm font-semibold"><i class="fab fa-whatsapp mr-2"></i> Chat Now</a>
           </div>
         </div>
         <div class="bg-white p-6 rounded-3xl shadow-sm border flex gap-4">
           <div class="w-12 h-12 rounded-2xl bg-[var(--sage)]/10 flex items-center justify-center flex-shrink-0"><i class="fas fa-map-marker-alt text-[var(--sage)]"></i></div>
           <div class="flex-1">
             <p class="font-bold text-[var(--sage)]">Our Location</p>
-            <p class="mt-2 text-sm text-gray-800 leading-relaxed font-medium">165 1st Street<br>Corner 22nd Avenue<br>Attridgeville, 0008</p>
+            <p class="mt-2 text-sm text-gray-800 leading-relaxed font-medium">165 1st Street<br>Atteridgeville</p>
             <a href="https://maps.app.goo.gl/r2Js4jF7KLkHJHQy5" target="_blank" class="mt-3 inline-flex items-center gap-2 text-sm font-bold text-[var(--sage)] hover:underline"><i class="fas fa-directions"></i> Get Directions</a>
             <div class="mt-5">
               <p class="font-bold text-[var(--sage)] text-sm mb-2">Follow Us</p>
               <div class="flex gap-2">
                 <a href="https://facebook.com" target="_blank" class="w-10 h-10 rounded-full bg-[#1877F2] text-white flex items-center justify-center hover:scale-110 transition"><i class="fab fa-facebook-f"></i></a>
-                <a href="https://instagram.com" target="_blank" class="w-10 h-10 rounded-full bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-600 text-white flex items-center justify-center hover:scale-110 transition"><i class="fab fa-instagram"></i></a>
-                <a href="https://tiktok.com" target="_blank" class="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center hover:scale-110 transition"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.instagram.com/moonmed.health.wellness?fqnt=NXRkNWI4amtwYXpt&utm_source=qr" target="_blank" class="w-10 h-10 rounded-full bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-600 text-white flex items-center justify-center hover:scale-110 transition"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@moonmedhw?_r=1&_t=ZS-9BlADSznN6k" target="_blank" class="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center hover:scale-110 transition"><i class="fab fa-tiktok"></i></a>
               </div>
             </div>
           </div>
@@ -202,11 +248,11 @@
       <div class="lg:col-span-3">
         <div class="bg-white rounded-3xl shadow-sm border overflow-hidden flex flex-col h-full min-h-[500px]">
           <div class="p-4 border-b flex justify-between items-center">
-            <h3 class="font-bold text-[var(--sage)]"><i class="fas fa-map mr-2"></i>165 1st St & 22nd Ave</h3>
+            <h3 class="font-bold text-[var(--sage)]"><i class="fas fa-map mr-2"></i>165 1st Street, Atteridgeville</h3>
             <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full font-semibold">• Easy to find</span>
           </div>
           <div class="flex-1">
-            <iframe src="https://www.google.com/maps?q=https://maps.app.goo.gl/r2Js4jF7KLkHJHQy5&z=17&output=embed" width="100%" height="100%" style="border:0; min-height:440px;" allowfullscreen="" loading="lazy" title="MoonMed Location"></iframe>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3592.7041443809376!2d28.040813!3d-25.780334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjXCsDQ2JzQ5LjIiUyAyOMKwMDInMjYuOSJF!5e0!3m2!1sen!2sza!4v1795799077817!5m2!1sen!2sza" width="100%" height="100%" style="border:0; min-height:440px;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="MoonMed Location"></iframe>
           </div>
           <div class="p-3 bg-[var(--sage)] text-white flex justify-between items-center text-sm">
             <span><i class="fas fa-location-arrow mr-2"></i>Verified location</span>
@@ -219,50 +265,68 @@
 </section>
 
   <!-- MODAL - NEW WITH TIME SLOTS -->
-  <div id="appointmentModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100] p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-auto">
-      <div class="p-8">
-        <div class="flex justify-between items-center mb-6"><h2 class="text-2xl font-bold text-[var(--sage)]">Book Appointment</h2><button onclick="closeAppointmentModal()" class="text-3xl text-gray-400 hover:text-gray-600">&times;</button></div>
+  <div id="appointmentModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[100] p-3 sm:p-4">
+    <div class="booking-modal bg-white rounded-3xl max-w-2xl w-full max-h-[94vh] overflow-auto">
+      <div class="bg-[var(--sage)] px-6 sm:px-8 py-5 text-white flex justify-between items-center">
+        <div>
+          <p class="text-xs uppercase tracking-widest opacity-75 mb-1">MoonMed Health & Wellness</p>
+          <h2 class="text-2xl font-bold">Book an Appointment</h2>
+        </div>
+        <button onclick="closeAppointmentModal()" class="w-10 h-10 rounded-full bg-white/15 text-3xl leading-none hover:bg-white/25 transition" aria-label="Close booking form">&times;</button>
+      </div>
+      <div class="p-5 sm:p-8">
         <form id="appointmentForm" onsubmit="handleSubmit(event)">
-          <div class="space-y-5">
-            <div><label class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label><input type="text" id="name" required class="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-[var(--sage)]"></div>
-            <div class="grid grid-cols-2 gap-4"><div><label class="block text-sm font-medium text-gray-700 mb-1">Phone / WhatsApp *</label><input type="tel" id="phone" required class="w-full px-4 py-3 border border-gray-300 rounded-2xl"></div><div><label class="block text-sm font-medium text-gray-700 mb-1">Email</label><input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-2xl"></div></div>
+          <div class="space-y-6">
+            <div><label class="block text-sm font-semibold text-gray-700 mb-2">Full Name *</label><input type="text" id="name" required placeholder="Enter your full name" class="booking-field"></div>
+            <div class="grid sm:grid-cols-2 gap-4"><div><label class="block text-sm font-semibold text-gray-700 mb-2">Phone / WhatsApp *</label><input type="tel" id="phone" required placeholder="e.g. 079 123 4567" class="booking-field"></div><div><label class="block text-sm font-semibold text-gray-700 mb-2">Email</label><input type="email" id="email" placeholder="you@example.com" class="booking-field"></div></div>
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Date *</label>
-              <input type="date" id="date" required class="w-full px-4 py-3 border border-gray-300 rounded-2xl">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">How would you like to see us? *</label>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <button type="button" class="visit-option" aria-pressed="false" onclick="setVisitType('Physical Visit', this)">
+                  <span class="flex items-center gap-3"><i class="fas fa-hospital text-[var(--sage)] text-xl"></i><span><strong class="block text-gray-800">Physical Visit</strong><small class="text-gray-500">Visit us at the clinic</small></span></span>
+                </button>
+                <button type="button" class="visit-option" aria-pressed="false" onclick="setVisitType('Virtual Consultation', this)">
+                  <span class="flex items-center gap-3"><i class="fas fa-video text-[var(--sage)] text-xl"></i><span><strong class="block text-gray-800">Virtual Consultation</strong><small class="text-gray-500">We’ll contact you to coordinate</small></span></span>
+                </button>
+              </div>
+              <input type="hidden" id="visitType" required>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Preferred Date *</label>
+              <input type="date" id="date" required class="booking-field">
               <p id="hoursNote" class="text-xs text-[var(--sage)] mt-2 font-medium"></p>
             </div>
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">Choose Time Slot *</label>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Choose Time Slot *</label>
               <div id="timeSlotsContainer" class="grid grid-cols-3 gap-2">
                 <p class="col-span-3 text-sm text-gray-400 text-center py-6 bg-gray-50 rounded-2xl">📅 Please select a date first to see available slots</p>
               </div>
               <input type="hidden" id="selectedTime" required>
             </div>
-            <div><label class="block text-sm font-medium text-gray-700 mb-1">Service Required *</label><select id="service" required class="w-full px-4 py-3 border border-gray-300 rounded-2xl"><option value="">Select Service</option><option>General Consultation - Adult R500</option><option>Children & Pensioners - R400</option><option>IV Vitamin Therapy</option><option>Child Immunization</option><option>Antenatal Care</option><option>HIV Testing</option><option>Other</option></select></div>
-            <div><label class="block text-sm font-medium text-gray-700 mb-1">Reason for Visit</label><textarea id="message" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-2xl" placeholder="Briefly describe your symptoms..."></textarea><p class="text-xs text-gray-400 mt-2">By submitting, you agree to our POPIA privacy policy.</p></div>
-            <button type="submit" class="w-full sage-btn text-white py-4 rounded-2xl text-lg font-semibold">Send to WhatsApp</button>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-2">Service Required *</label><select id="service" required class="booking-field"><option value="">Select Service</option><option>General Consultation</option><option>IV Vitamin Therapy</option><option>Child Immunization</option><option>Antenatal Care</option><option>HIV Testing</option><option>Other</option></select></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-2">Reason for Visit</label><textarea id="message" rows="3" class="booking-field resize-none" placeholder="Briefly describe what you need help with..."></textarea><p class="text-xs text-gray-400 mt-2">Your booking details will be prepared in WhatsApp for you to review before sending.</p></div>
+            <button type="submit" class="w-full sage-btn text-white py-4 rounded-2xl text-lg font-semibold"><i class="fab fa-whatsapp mr-2"></i> Send Booking to WhatsApp</button>
           </div>
         </form>
       </div>
     </div>
   </div>
 
-  <div id="successMessage" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[110] p-4">
-    <div class="bg-white rounded-3xl p-10 text-center max-w-md w-full"><i class="fas fa-check-circle text-6xl text-[var(--sage)] mb-4"></i><h3 class="text-2xl font-bold text-[var(--sage)] mb-2">Appointment Requested!</h3><p class="text-gray-600 mb-6">Thank you! We will contact you shortly to confirm your appointment on WhatsApp.</p><button onclick="closeSuccessMessage()" class="sage-btn text-white px-8 py-3 rounded-2xl">Close</button></div>
+  <div id="successMessage" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[110] p-4">
+    <div class="booking-modal bg-white rounded-3xl p-8 sm:p-10 text-center max-w-md w-full"><i class="fas fa-circle-check text-6xl text-[var(--sage)] mb-5"></i><h3 class="text-2xl font-bold text-[var(--sage)] mb-2">Appointment Requested!</h3><p class="text-gray-600 mb-6">Thank you! We will contact you shortly to confirm your appointment on WhatsApp.</p><button onclick="closeSuccessMessage()" class="sage-btn text-white px-8 py-3 rounded-full font-semibold">Close</button></div>
   </div>
 
-  <a href="https://wa.me/27649851938" target="_blank" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition z-50"><i class="fab fa-whatsapp text-3xl"></i></a>
+  <a href="https://wa.me/27796811872" target="_blank" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition z-50"><i class="fab fa-whatsapp text-3xl"></i></a>
 
   <footer class="bg-[#2F3F2F] text-gray-300 py-10 text-center">
     <div class="flex justify-center gap-3 mb-6">
       <a href="https://facebook.com" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-[#2F3F2F] transition"><i class="fab fa-facebook-f"></i></a>
-      <a href="https://instagram.com" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-[#2F3F2F] transition"><i class="fab fa-instagram"></i></a>
-      <a href="https://tiktok.com" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-[#2F3F2F] transition"><i class="fab fa-tiktok"></i></a>
-      <a href="https://wa.me/27649851938" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-[#2F3F2F] transition"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.instagram.com/moonmed.health.wellness?fqnt=NXRkNWI4amtwYXpt&utm_source=qr" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-[#2F3F2F] transition"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@moonmedhw?_r=1&_t=ZS-9BlADSznN6k" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-[#2F3F2F] transition"><i class="fab fa-tiktok"></i></a>
+      <a href="https://wa.me/27796811872" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-[#2F3F2F] transition"><i class="fab fa-whatsapp"></i></a>
     </div>
-    <p class="text-sm">&copy; 2026 MoonMed Health & Wellness • Attridgeville • 165 1st Street, Cnr 22nd Ave • All rights reserved</p>
-    <p class="text-xs mt-2 text-gray-400">Adult R500 | Children & Pensioners R400 | Medical Aid & Cash Accepted</p>
+    <p class="text-sm">&copy; 2026 MoonMed Health & Wellness • 165 1st Street, Atteridgeville • All rights reserved</p>
+    <p class="text-xs mt-2 text-gray-400">Medical Aid & Cash Accepted</p>
   </footer>
 
   <script>
@@ -285,8 +349,21 @@
       document.getElementById('appointmentModal').classList.remove('hidden');
       document.getElementById('date').min = new Date().toISOString().split('T')[0];
     }
+    function openVirtualConsultation() {
+      openAppointmentModal();
+      setVisitType('Virtual Consultation', document.querySelectorAll('.visit-option')[1]);
+    }
     function closeAppointmentModal() { document.getElementById('appointmentModal').classList.add('hidden'); }
     function closeSuccessMessage() { document.getElementById('successMessage').classList.add('hidden'); closeAppointmentModal(); }
+    function setVisitType(value, button) {
+      document.getElementById('visitType').value = value;
+      document.querySelectorAll('.visit-option').forEach(option => {
+        option.classList.remove('active');
+        option.setAttribute('aria-pressed', 'false');
+      });
+      button.classList.add('active');
+      button.setAttribute('aria-pressed', 'true');
+    }
 
     const dateInput = document.getElementById('date');
     const slotsContainer = document.getElementById('timeSlotsContainer');
@@ -354,11 +431,17 @@
       const date = document.getElementById('date').value;
       const time = document.getElementById('selectedTime').value;
       if(!time){ alert('Please select a time slot'); return; }
+      const visitType = document.getElementById('visitType').value;
+      if(!visitType){ alert('Please select Physical Visit or Virtual Consultation'); return; }
       const service = document.getElementById('service').value;
       const message = document.getElementById('message').value || "No additional message";
-      const whatsappMessage = `🩺 *New Appointment Request from MoonMed Website*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Email:* ${email}%0A*Date:* ${date}%0A*Time Slot:* ${time}%0A*Service:* ${service}%0A%0A*Message:* ${message}`;
-      window.open(`https://wa.me/27649851938?text=${whatsappMessage}`, '_blank');
+      const whatsappMessage = `🩺 *New Appointment Request from MoonMed Website*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Email:* ${email}%0A*Visit Type:* ${visitType}%0A*Date:* ${date}%0A*Time Slot:* ${time}%0A*Service:* ${service}%0A%0A*Message:* ${message}`;
+      window.open(`https://wa.me/27796811872?text=${whatsappMessage}`, '_blank');
       document.getElementById('appointmentForm').reset();
+      document.querySelectorAll('.visit-option').forEach(option => {
+        option.classList.remove('active');
+        option.setAttribute('aria-pressed', 'false');
+      });
       slotsContainer.innerHTML = '<p class="col-span-3 text-sm text-gray-400 text-center py-6 bg-gray-50 rounded-2xl">📅 Please select a date first to see available slots</p>';
       hoursNote.textContent = '';
       document.getElementById('appointmentModal').classList.add('hidden');
